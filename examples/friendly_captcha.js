@@ -7,6 +7,9 @@ import { CaptchaClient, Tasks } from '@captcha-solver-api/javascript-sdk';
  * CaptchaClient.solve(), and prints the relevant returned value. Applying that value to a
  * target page is site-specific. Replace all target-specific placeholders before running.
  *
+ * Block the widget script before loading the target page:
+ * https://captcha-solver.com/en/docs/token-usage#friendly-captcha
+ *
  * How it works:
  * STEP-01 - Configure the SDK client.
  * STEP-02 - Create the CAPTCHA task from the required parameters or local assets.
@@ -18,16 +21,13 @@ import { CaptchaClient, Tasks } from '@captcha-solver-api/javascript-sdk';
 // STEP-01: Configure the SDK client with the API key.
 const client = new CaptchaClient({ clientKey: process.env.CAPTCHA_API_KEY || 'YOUR_API_KEY' });
 
-// Block the widget script before loading the target page:
-// https://captcha-solver.com/en/docs/token-usage#friendly-captcha
-// STEP-02: Match version to the widget. Omit it for v1.
-// Set moduleScript / nomoduleScript only for non-default widget script URLs.
+// STEP-02: Create the CAPTCHA task with the values required by this challenge.
 const task = new Tasks.FriendlyCaptchaTaskProxyless({
   websiteURL: 'https://example.com/register',
   websiteKey: 'YOUR_WEBSITE_KEY',
   // moduleScript: 'https://cdn.example.com/widget.module.min.js',
   // nomoduleScript: 'https://cdn.example.com/widget.min.js',
-  version: 'v2'
+  version: 'v2' // Use 'v1' for a v1 widget (the API default).
 });
 
 
