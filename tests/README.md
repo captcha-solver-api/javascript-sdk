@@ -38,6 +38,7 @@ tests/
 │   │   ├── recaptcha_v2.test.js
 │   │   ├── recaptcha_v2_enterprise.test.js
 │   │   ├── recaptcha_v3.test.js
+│   │   ├── friendly_captcha.test.js
 │   │   ├── tencent.test.js
 │   │   ├── turnstile.test.js
 │   │   └── yandex_smartcaptcha.test.js
@@ -54,6 +55,7 @@ tests/
     ├── geetest_v4.test.js
     ├── yandex_smartcaptcha.test.js
     ├── yandex_smartcaptcha_image.test.js
+    ├── friendly_captcha.test.js
     └── tencent.test.js
 ```
 
@@ -140,6 +142,7 @@ Common to every type's serialization:
 | `geetest.test.js` | 7 / 2 | v3: `gt` + `challenge`, no `version` field. v4: `version: 4` + `initParameters`. Plus `geetestApiServerSubdomain` and `risk_type` (never `cookies` -- not a real field on this type). `solve()` is tested separately for v3 and v4 — their solution shapes differ |
 | `yandex_smartcaptcha.test.js` | 4 / 1 | `userAgent`, `cookies`; proxy variant |
 | `tencent.test.js` | 4 / 1 | `appId`, optional `captchaScript` |
+| `friendly_captcha.test.js` | 46 / 4 | v1/v2, script URLs, proxy settings, validation, token |
 | `image_to_text.test.js` | 3 / 1 | the constructor parameter `case_` serializes to the field `case` (working around the reserved word); `numeric`, `phrase`, `minLength`/`maxLength`, `comment`, `imgInstructions` |
 
 
@@ -188,6 +191,7 @@ The only set that talks to the real API at `https://api.captcha-solver.com`. One
 | `yandex_smartcaptcha.test.js` | `token` | `YANDEX_SMARTCAPTCHA_URL`, `YANDEX_SMARTCAPTCHA_SITE_KEY` | 130 s | **yes** |
 | `yandex_smartcaptcha_image.test.js` | `coordinates` in click order | — (images ship with the repo) | 130 s | **yes** |
 | `tencent.test.js` | `ticket`, `randstr` | `TENCENT_URL`, `TENCENT_APP_ID` | 130 s | **yes** |
+| `friendly_captcha.test.js` | `token` | `FRIENDLY_CAPTCHA_URL`, `FRIENDLY_CAPTCHA_SITE_KEY` | 370 s | **yes** |
 
 The split follows **cost, not captcha type**. `balance.test.js` costs nothing and depends on nothing, which makes it a fine smoke test for "the key is alive, the network is up":
 
@@ -251,6 +255,8 @@ Optional variables that refine the behaviour:
 |---|---|
 | `RECAPTCHA_V3_PAGE_ACTION` | the action the site passes to `grecaptcha.execute()` — without a match the site scores the token lower |
 | `TENCENT_CAPTCHA_SCRIPT` | for a site that loads the widget from a non-default script URL |
+| `FRIENDLY_CAPTCHA_VERSION` | `v1` (API default) or `v2`, matching the target widget |
+| `FRIENDLY_CAPTCHA_MODULE_SCRIPT` / `FRIENDLY_CAPTCHA_NOMODULE_SCRIPT` | optional non-default widget script URLs |
 | `IMAGE_TO_TEXT_EXPECTED` | the text on your image; without it the test only asserts that the answer is non-empty |
 
 ## Running them by hand

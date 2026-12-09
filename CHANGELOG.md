@@ -2,6 +2,12 @@
 
 All notable changes are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Friendly Captcha v1/v2 tasks with proxy support, optional script URLs, and examples.
+
 ## [2.0.0] - 2026-11-16
 
 ### Breaking changes

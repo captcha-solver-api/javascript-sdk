@@ -17,7 +17,9 @@ const REQUIRED_TASK_PARAMS: Record<string, readonly string[]> = {
   SmartCaptchaTask: ['image', 'imgInstructions'],
   PazlCaptchaTask: ['image', 'task'],
   TencentTaskProxyless: ['websiteURL', 'appId'],
-  TencentTask: ['websiteURL', 'appId', 'proxyType', 'proxyAddress', 'proxyPort']
+  TencentTask: ['websiteURL', 'appId', 'proxyType', 'proxyAddress', 'proxyPort'],
+  FriendlyCaptchaTaskProxyless: ['websiteURL', 'websiteKey'],
+  FriendlyCaptchaTask: ['websiteURL', 'websiteKey', 'proxyType', 'proxyAddress', 'proxyPort']
 };
 
 function isMissing(value: unknown): boolean {
@@ -27,6 +29,12 @@ function isMissing(value: unknown): boolean {
 function validateTaskParams(params: Record<string, unknown>): void {
   const type = params.type;
   if (typeof type !== 'string') return;
+
+  if ((type === 'FriendlyCaptchaTaskProxyless' || type === 'FriendlyCaptchaTask') &&
+      params.version !== null && params.version !== undefined &&
+      params.version !== 'v1' && params.version !== 'v2') {
+    throw new ValidationError('Friendly Captcha version must be "v1" or "v2"');
+  }
 
   const required = [...(REQUIRED_TASK_PARAMS[type] || [])];
   if (type === 'GeeTestTask' || type === 'GeeTestTaskProxyless') {
@@ -151,6 +159,13 @@ export interface TencentSolution {
   ret: number;
   ticket: string;
   randstr: string;
+  [key: string]: unknown;
+}
+
+/** Solution of a Friendly Captcha v1 or v2 task. */
+export interface FriendlyCaptchaSolution {
+  /** Token to submit with the form. */
+  token: string;
   [key: string]: unknown;
 }
 
@@ -722,5 +737,52 @@ export class TencentTaskProxyless extends BaseTask<TencentSolution> {
 export class TencentTask extends BaseTask<TencentSolution> {
   constructor({ websiteURL, appId, proxyType, proxyAddress, proxyPort, proxyLogin = null, proxyPassword = null, captchaScript = null }: TencentTaskParams = {} as TencentTaskParams) {
     super({ type: 'TencentTask', websiteURL, appId, proxyType, proxyAddress, proxyPort, proxyLogin, proxyPassword, captchaScript });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Friendly Captcha                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Parameters of {@link FriendlyCaptchaTaskProxyless}. */
+export interface FriendlyCaptchaTaskProxylessParams {
+  /** Full URL of the page where the captcha is located. */
+  websiteURL: string;
+  /** Value of the widget's `data-sitekey` attribute. */
+  websiteKey: string;
+  /** Widget version; the API defaults to `'v1'` when omitted. */
+  version?: 'v1' | 'v2' | null;
+  /** URL of the widget's module script, if the page uses a non-default one. */
+  moduleScript?: string | null;
+  /** URL of the widget's nomodule script, if the page uses a non-default one. */
+  nomoduleScript?: string | null;
+}
+
+/** Parameters of {@link FriendlyCaptchaTask}. */
+export interface FriendlyCaptchaTaskParams extends FriendlyCaptchaTaskProxylessParams, ProxyParams {}
+
+/**
+ * Friendly Captcha without a proxy (`FriendlyCaptchaTaskProxyless`).
+ * Solution: {@link FriendlyCaptchaSolution}.
+ * @example `new Tasks.FriendlyCaptchaTaskProxyless({ websiteURL, websiteKey, version: 'v2' })`
+ *
+ * @see https://captcha-solver.com/en/docs/captcha-types#friendly-captcha
+ */
+export class FriendlyCaptchaTaskProxyless extends BaseTask<FriendlyCaptchaSolution> {
+  constructor({ websiteURL, websiteKey, version = null, moduleScript = null, nomoduleScript = null }: FriendlyCaptchaTaskProxylessParams = {} as FriendlyCaptchaTaskProxylessParams) {
+    super({ type: 'FriendlyCaptchaTaskProxyless', websiteURL, websiteKey, version, moduleScript, nomoduleScript });
+  }
+}
+
+/**
+ * Friendly Captcha solved through your own proxy (`FriendlyCaptchaTask`).
+ * Solution: {@link FriendlyCaptchaSolution}.
+ * @example `new Tasks.FriendlyCaptchaTask({ websiteURL, websiteKey, proxyType, proxyAddress, proxyPort })`
+ *
+ * @see https://captcha-solver.com/en/docs/captcha-types#friendly-captcha
+ */
+export class FriendlyCaptchaTask extends BaseTask<FriendlyCaptchaSolution> {
+  constructor({ websiteURL, websiteKey, proxyType, proxyAddress, proxyPort, proxyLogin = null, proxyPassword = null, version = null, moduleScript = null, nomoduleScript = null }: FriendlyCaptchaTaskParams = {} as FriendlyCaptchaTaskParams) {
+    super({ type: 'FriendlyCaptchaTask', websiteURL, websiteKey, proxyType, proxyAddress, proxyPort, proxyLogin, proxyPassword, version, moduleScript, nomoduleScript });
   }
 }

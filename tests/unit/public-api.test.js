@@ -34,7 +34,9 @@ const TASK_CLASSES = [
   'YandexSmartCaptchaImageTask',
   'YandexSmartCaptchaKaleidoscopeTask',
   'TencentTaskProxyless',
-  'TencentTask'
+  'TencentTask',
+  'FriendlyCaptchaTaskProxyless',
+  'FriendlyCaptchaTask'
 ];
 
 const ERROR_CLASSES = [

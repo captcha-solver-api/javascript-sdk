@@ -16,6 +16,7 @@ export type {
   Coordinate,
   CoordinatesSolution,
   TencentSolution,
+  FriendlyCaptchaSolution,
   GenericTaskParams,
   RecaptchaV2ProxylessParams,
   RecaptchaV2Params,
@@ -33,6 +34,8 @@ export type {
   YandexSmartCaptchaImageTaskParams,
   YandexSmartCaptchaKaleidoscopeTaskParams,
   TencentTaskProxylessParams,
-  TencentTaskParams
+  TencentTaskParams,
+  FriendlyCaptchaTaskProxylessParams,
+  FriendlyCaptchaTaskParams
 } from './tasks.js';
 export { __version__ } from './version.js';
