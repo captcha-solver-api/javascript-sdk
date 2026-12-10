@@ -1,6 +1,6 @@
 {
   "name": "@captcha-solver-api/javascript-sdk",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Official JavaScript SDK for the Captcha Solver API. Solve reCAPTCHA v2, Cloudflare Turnstile, GeeTest, Yandex SmartCaptcha, Tencent, Friendly Captcha v1/v2, and image captchas.",
   "main": "./dist/index.cjs",
   "type": "module",

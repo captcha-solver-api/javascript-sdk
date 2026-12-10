@@ -6,7 +6,15 @@ All notable changes are documented here.
 
 ### Added
 
-- Friendly Captcha v1/v2 tasks with proxy support, optional script URLs, and examples.
+- Friendly Captcha v1/v2 tasks with proxy support, independently optional module/nomodule script URLs, typed token results, and examples.
+
+### Fixed
+
+- Preserve reviewed release notes when moving changes from Unreleased into a published version.
+
+### Maintenance
+
+- Refresh vulnerable cross-spawn and minimatch development dependencies.
 
 ## [2.0.0] - 2026-11-16
 

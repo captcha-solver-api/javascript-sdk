@@ -29,6 +29,13 @@ jobs:
 
       - run: npm ci
 
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Test release changelog
+        if: matrix.node-version == 24
+        run: python3 -m unittest discover -s tests/release
+
       - name: Run unit tests with coverage
         run: npm run test:unit -- --coverage
 

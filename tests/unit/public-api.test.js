@@ -68,6 +68,11 @@ describe('main entry point ("@captcha-solver-api/javascript-sdk")', () => {
       fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
     );
 
+    const lock = JSON.parse(
+      fs.readFileSync(new URL('../../package-lock.json', import.meta.url), 'utf8')
+    );
+    expect(lock.version).toBe(version);
+    expect(lock.packages[''].version).toBe(version);
     expect(pkg.__version__).toBe(version);
   });
 });

@@ -10,7 +10,7 @@
  */
 
 import { jest } from '@jest/globals';
-import { ApiError, CaptchaClient, NetworkError, Tasks, TimeoutError, ValidationError } from '@captcha-solver-api/javascript-sdk';
+import { __version__, ApiError, CaptchaClient, NetworkError, Tasks, TimeoutError, ValidationError } from '@captcha-solver-api/javascript-sdk';
 
 describe('CaptchaClient (async)', () => {
   let client;
@@ -36,7 +36,7 @@ describe('CaptchaClient (async)', () => {
     });
 
     await client.getBalance();
-    expect(requestOptions.headers['X-SDK']).toBe('javascript-sdk/2.0.0');
+    expect(requestOptions.headers['X-SDK']).toBe(`javascript-sdk/${__version__}`);
   });
 
   describe('debug mode', () => {
@@ -89,7 +89,7 @@ describe('CaptchaClient (async)', () => {
       expect(logs().length).toBeGreaterThan(0);
       for (const message of logs()) expect(message).toMatch(TIMESTAMP);
       for (const call of debug.mock.calls) expect(call).toHaveLength(1);
-      expect(lineOf('client initialized')).toContain('sdk=javascript-sdk/2.0.0 baseUrl=https://api.captcha-solver.com timeout=120000ms pollingInterval=5000ms');
+      expect(lineOf('client initialized')).toContain(`sdk=javascript-sdk/${__version__} baseUrl=https://api.captcha-solver.com timeout=120000ms pollingInterval=5000ms`);
       expect(lineOf('getBalance')).toMatch(/getBalance -> balance=1\.00 \(\d+ms\)$/);
       expect(sectionsOf('getBalance')).toEqual({
         'REQUEST (POST https://api.captcha-solver.com/getBalance)': { clientKey: '[MASKED]' },
