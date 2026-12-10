@@ -38,6 +38,7 @@ proxy credentials before running token CAPTCHA examples.
 | Yandex SmartCaptcha Image | [`yandex_smartcaptcha_image.js`](yandex_smartcaptcha_image.js) | No separate proxy task |
 | Yandex SmartCaptcha Kaleidoscope | [`yandex_smartcaptcha_kaleidoscope.js`](yandex_smartcaptcha_kaleidoscope.js) | No separate proxy task |
 | Tencent | [`tencent.js`](tencent.js) | [`tencent_proxy.js`](tencent_proxy.js) |
+| Friendly Captcha v1 / v2 | [`friendly_captcha.js`](friendly_captcha.js) | [`friendly_captcha_proxy.js`](friendly_captcha_proxy.js) |
 | Image to Text | [`image_to_text.js`](image_to_text.js) | No separate proxy task |
 | Coordinates | [`coordinates.js`](coordinates.js) | No separate proxy task |
 | Account balance | [`balance.js`](balance.js) | Not applicable |

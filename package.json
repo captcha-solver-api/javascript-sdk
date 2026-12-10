@@ -1,7 +1,7 @@
 {
   "name": "@captcha-solver-api/javascript-sdk",
-  "version": "2.0.0",
-  "description": "Official JavaScript SDK for the Captcha Solver API. Solve reCAPTCHA v2, Cloudflare Turnstile, GeeTest, Yandex SmartCaptcha, Tencent, and image captchas.",
+  "version": "2.1.0",
+  "description": "Official JavaScript SDK for the Captcha Solver API. Solve reCAPTCHA v2, Cloudflare Turnstile, GeeTest, Yandex SmartCaptcha, Tencent, Friendly Captcha v1/v2, and image captchas.",
   "main": "./dist/index.cjs",
   "type": "module",
   "exports": {
@@ -41,6 +41,7 @@
     "geetest",
     "yandex-smartcaptcha",
     "tencent-captcha",
+    "friendly-captcha",
     "image-to-text",
     "captcha-recognition",
     "captcha-bypass",

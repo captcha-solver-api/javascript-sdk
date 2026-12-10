@@ -56,9 +56,26 @@ def main() -> None:
     section = "\n".join(body).rstrip() + "\n"
     changelog = Path("CHANGELOG.md")
     existing = changelog.read_text(encoding="utf-8") if changelog.exists() else "# Changelog\n\nAll notable changes are documented here.\n"
-    if f"## [{version}]" not in existing:
-        marker = "All notable changes are documented here.\n"
-        existing = existing.replace(marker, marker + "\n" + section + "\n", 1)
+    released = re.search(rf"(?ms)^## \[{re.escape(version)}\][^\n]*\n.*?(?=^## \[|\Z)", existing)
+    if released:
+        # Keep the reviewed release notes and original date on reruns.
+        section = released.group().rstrip() + "\n"
+    else:
+        unreleased = re.search(r"(?ms)^## \[Unreleased\][^\n]*\n(.*?)(?=^## \[|\Z)", existing)
+        if unreleased:
+            notes = unreleased.group(1).strip()
+            if notes:
+                section = f"## [{version}] - {date}\n\n{notes}\n\n[Full diff]({compare})\n"
+            existing = (
+                existing[:unreleased.start()]
+                + "## [Unreleased]\n\n"
+                + section
+                + "\n"
+                + existing[unreleased.end():]
+            )
+        else:
+            marker = "All notable changes are documented here.\n"
+            existing = existing.replace(marker, marker + "\n" + section + "\n", 1)
         changelog.write_text(existing, encoding="utf-8")
     Path("release-notes.md").write_text(section, encoding="utf-8")
 

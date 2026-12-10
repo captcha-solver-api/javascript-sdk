@@ -38,6 +38,7 @@ Full API reference (all endpoints, error codes, captcha-type details): **https:/
     - [Kaleidoscope puzzle](#kaleidoscope-puzzle)
   - [Coordinates (click captcha)](#coordinates-click-captcha)
   - [Tencent](#tencent)
+  - [Friendly Captcha](#friendly-captcha)
 - [Advanced Usage](#advanced-usage)
   - [Check balance](#check-balance)
   - [Custom timeout and polling](#custom-timeout-and-polling)
@@ -130,6 +131,7 @@ on the target page.
 | Yandex SmartCaptcha Kaleidoscope | ✅ | — |
 | Coordinates (click captcha) | ✅ | — |
 | Tencent | ✅ | ✅ |
+| Friendly Captcha v1 / v2 | ✅ | ✅ |
 
 `—` means that this CAPTCHA type does not have a separate proxy task method;
 the supported task is used as shown in the Proxyless column.
@@ -660,6 +662,44 @@ captchaSolver.solve(task)
 
 With proxy, use `Tasks.TencentTask` (same proxy fields as reCAPTCHA v2).
 
+### Friendly Captcha
+
+<sup>[API method description.](https://captcha-solver.com/en/docs/captcha-types#friendly-captcha)</sup>
+
+Use this method to solve Friendly Captcha v1 or v2 and obtain a verification token.
+
+`Tasks.FriendlyCaptchaTaskProxyless` / `Tasks.FriendlyCaptchaTask`.
+
+| Field | Required | Description |
+|---|---|---|
+| `websiteURL` | yes | Full URL of the page where the captcha is located. |
+| `websiteKey` | yes | Value of the widget's `data-sitekey` attribute. |
+| `version` | no | `'v1'` or `'v2'`. The API defaults to `'v1'`. |
+| `moduleScript` | no | URL of the widget's module script, if the page uses a non-default one. |
+| `nomoduleScript` | no | URL of the widget's nomodule script, if the page uses a non-default one. |
+
+**Response fields**
+
+- `token` — verification token to submit with the form.
+
+Block the widget script before loading the target page.
+See [how to use the token](https://captcha-solver.com/en/docs/token-usage#friendly-captcha).
+
+```javascript
+import { CaptchaClient, Tasks } from '@captcha-solver-api/javascript-sdk';
+const captchaSolver = new CaptchaClient({ clientKey: 'your_api_key' });
+const task = new Tasks.FriendlyCaptchaTaskProxyless({
+  websiteURL: 'https://example.com/register',
+  websiteKey: 'YOUR_WEBSITE_KEY',
+  version: 'v2'
+});
+captchaSolver.solve(task)
+  .then((solution) => console.log(solution.token))
+  .catch(console.error);
+```
+
+With proxy, use `Tasks.FriendlyCaptchaTask` (same proxy fields as reCAPTCHA v2).
+
 ## Advanced Usage
 
 ### Check balance
@@ -787,7 +827,8 @@ matches this README.
   with nothing but a valid `CAPTCHA_API_KEY` -- they read sample images bundled in
   [examples/assets](examples/assets), no target page needed.
 - **Token captchas** (`recaptcha_v2.js`, `recaptcha_v2_enterprise.js`, `recaptcha_v3.js`,
-  `turnstile.js`, `yandex_smartcaptcha.js`, `geetest_v4.js`, `tencent.js`) use
+  `turnstile.js`, `yandex_smartcaptcha.js`, `geetest_v4.js`, `tencent.js`,
+  `friendly_captcha.js`) use
   placeholder values (`https://example.com/...`, `YOUR_WEBSITE_KEY`, `YOUR_APP_ID`,
   `YOUR_CAPTCHA_ID`) -- replace these with the real values from your own target
   page before running.
