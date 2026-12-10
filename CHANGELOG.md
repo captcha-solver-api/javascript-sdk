@@ -4,6 +4,8 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-10
+
 ### Added
 
 - Friendly Captcha v1/v2 tasks with proxy support, independently optional module/nomodule script URLs, typed token results, and examples.
@@ -15,6 +17,8 @@ All notable changes are documented here.
 ### Maintenance
 
 - Refresh vulnerable cross-spawn and minimatch development dependencies.
+
+[Full diff](https://github.com/captcha-solver-api/javascript-sdk/compare/v2.0.0...v2.1.0)
 
 ## [2.0.0] - 2026-11-16
 
